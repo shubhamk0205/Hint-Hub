@@ -803,7 +803,7 @@ Provide a comprehensive analysis with specific feedback and suggestions for impr
                   <Button 
                     variant="outline" 
                     onClick={() => setShowCheckResult((s) => !s)} 
-                    disabled={!checkResult && !code}
+                    disabled={!checkResult}
                   >
                     {showCheckResult ? (
                       <>
