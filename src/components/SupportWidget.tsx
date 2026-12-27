@@ -23,7 +23,11 @@ const SupportWidget = () => {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === 's') {
+      const target = e.target as HTMLElement;
+      const isTyping =
+        target.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+      if (e.key.toLowerCase() === 's' && !isTyping && !e.ctrlKey && !e.metaKey && !e.altKey) {
         setIsExpanded(true);
       }
       if (e.key === 'Escape') {
