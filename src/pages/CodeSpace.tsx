@@ -166,7 +166,11 @@ import { normalizeWhitespace } from '@/lib/utils';
     const html = localStorage.getItem('prefilledQuestionHTML') || '';
     const metaRaw = localStorage.getItem('prefilledQuestionMeta');
     setFullProblemHTML(html);
-    setProblemMeta(metaRaw ? JSON.parse(metaRaw) : null);
+    try {
+      setProblemMeta(metaRaw ? JSON.parse(metaRaw) : null);
+    } catch {
+      setProblemMeta(null);
+    }
     // Clear stored problem so refresh does not show it again
     localStorage.removeItem('prefilledQuestionHTML');
     localStorage.removeItem('prefilledQuestionMeta');
