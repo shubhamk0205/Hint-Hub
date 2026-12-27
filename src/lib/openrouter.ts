@@ -179,6 +179,7 @@ ${userMessage}
   let lastError: Error | null = null;
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    let canRetry = true;
     try {
       // Making API request (attempt ${attempt}/${maxRetries})
       
@@ -237,6 +238,8 @@ ${userMessage}
       }
 
       if (!response.ok) {
+        // These errors fail the same way every time
+        canRetry = ![400, 401, 402, 403].includes(response.status);
         const errorData = await response.json().catch(() => ({}));
         console.error("OpenRouter API Error:", response.status, response.statusText, errorData);
         
@@ -305,8 +308,8 @@ ${userMessage}
         console.error("Network error detected. Check your internet connection.");
       }
       
-      // If this is the last attempt, throw the error
-      if (attempt === maxRetries) {
+      // Stop if retrying can't help or this was the last attempt
+      if (!canRetry || attempt === maxRetries) {
         break;
       }
       
