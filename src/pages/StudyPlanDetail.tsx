@@ -119,6 +119,14 @@ const StudyPlanDetail = () => {
     const saveSuccess = await saveStudyPlanProgress(planId || "", questionId.toString(), completed);
     
     if (!saveSuccess) {
+      // Undo only this question. Restoring the whole earlier plan would also
+      // undo any other question ticked while this save was still running.
+      setStudyPlan((prev) => ({
+        ...prev,
+        questions: prev.questions.map((q) =>
+          q.id === questionId ? { ...q, completed: !completed } : q
+        ),
+      }));
       toast({
         title: "Save Failed",
         description: "Failed to save progress. Please try again.",
