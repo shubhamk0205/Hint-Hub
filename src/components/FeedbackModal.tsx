@@ -149,7 +149,7 @@ This feedback was sent through the Hint Hub feedback form.`;
           <div className="space-y-2">
             <Label htmlFor="type">Feedback Type *</Label>
             <Select value={formData.type} onValueChange={(value) => handleInputChange("type", value)}>
-              <SelectTrigger>
+              <SelectTrigger id="type">
                 <SelectValue placeholder="Select feedback type" />
               </SelectTrigger>
               <SelectContent>

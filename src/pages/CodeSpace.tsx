@@ -674,9 +674,10 @@ Provide a comprehensive analysis with specific feedback and suggestions for impr
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <label className="block mb-2 font-medium text-sm">Paste your question here</label>
+                <label htmlFor="question" className="block mb-2 font-medium text-sm">Paste your question here</label>
                 <div className="flex gap-2 mb-4">
                   <Textarea
+                    id="question"
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
                     placeholder="Paste your question here..."
