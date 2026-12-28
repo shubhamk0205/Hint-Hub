@@ -75,6 +75,7 @@ const SupportWidget = () => {
                 size="sm"
                 onClick={() => setIsExpanded(false)}
                 className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground hover:bg-accent rounded-full"
+                aria-label="Close support window"
               >
                 <X className="h-4 w-4" />
               </Button>

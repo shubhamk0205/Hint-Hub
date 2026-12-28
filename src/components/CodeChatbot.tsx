@@ -571,6 +571,7 @@ const CodeChatbot = ({ code, language, question, onNewConversation }: CodeChatbo
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask for hints, suggestions, or walkthroughs..."
+              aria-label="Message the code assistant"
               className="flex-1"
             />
             <Button 
