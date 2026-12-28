@@ -106,7 +106,7 @@ const Navigation = () => {
                     });
                   }
                 }}
-                className="px-4 py-1 rounded bg-primary text-primary-foreground text-s font-semibold shadow hover:bg-primary/90 transition"
+                className="px-4 py-1 rounded bg-primary text-primary-foreground text-sm font-semibold shadow hover:bg-primary/90 transition"
               >
                 Login
               </button>
