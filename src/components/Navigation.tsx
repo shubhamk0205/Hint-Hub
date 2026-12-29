@@ -118,6 +118,9 @@ const Navigation = () => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? (
@@ -131,7 +134,7 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-border">
+          <div id="mobile-navigation" className="md:hidden border-t border-border">
             <div className="py-2 space-y-1">
               {navItems.map(({ to, label, icon: Icon }) => (
                 (label === "Home" || user) && (
