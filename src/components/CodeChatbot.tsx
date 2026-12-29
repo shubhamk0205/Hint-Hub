@@ -574,10 +574,11 @@ const CodeChatbot = ({ code, language, question, onNewConversation }: CodeChatbo
               aria-label="Message the code assistant"
               className="flex-1"
             />
-            <Button 
-              onClick={handleSendMessage} 
+            <Button
+              onClick={handleSendMessage}
               disabled={!input.trim() || isTyping}
               size="icon"
+              aria-label="Send message"
             >
               <Send className="h-4 w-4" />
             </Button>
