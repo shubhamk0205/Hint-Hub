@@ -125,7 +125,7 @@ const HomePage = () => {
           {user && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               {features.map(({ icon: Icon, title, description, link }) => (
-                <div key={title} className="h-full hover:shadow-lg transition-shadow bg-card cursor-pointer text-left rounded-lg border" onClick={() => handleProtectedNavigation(link)}>
+                <button type="button" key={title} className="h-full w-full hover:shadow-lg transition-shadow bg-card cursor-pointer text-left rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={() => handleProtectedNavigation(link)}>
                   <CardHeader>
                     <div className="flex items-center gap-3 mb-2">
                       <div className="p-2 bg-primary/10 rounded-lg">
@@ -139,7 +139,7 @@ const HomePage = () => {
                       {description}
                     </CardDescription>
                   </CardContent>
-                </div>
+                </button>
               ))}
             </div>
           )}
