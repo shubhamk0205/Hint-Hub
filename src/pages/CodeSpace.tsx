@@ -862,8 +862,9 @@ Provide a comprehensive analysis with specific feedback and suggestions for impr
             </DialogHeader>
             <div className="grid gap-3 py-4">
               <div className="space-y-3">
-                <div 
-                  className="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-accent transition-colors"
+                <button
+                  type="button"
+                  className="w-full text-left flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-accent transition-colors"
                   onClick={() => selectMode('beginner')}
                 >
                   <div className="flex-1">
@@ -873,10 +874,11 @@ Provide a comprehensive analysis with specific feedback and suggestions for impr
                     </p>
                   </div>
                   <div className="text-2xl">🌱</div>
-                </div>
+                </button>
                 
-                <div 
-                  className="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-accent transition-colors"
+                <button
+                  type="button"
+                  className="w-full text-left flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-accent transition-colors"
                   onClick={() => selectMode('intermediate')}
                 >
                   <div className="flex-1">
@@ -886,10 +888,11 @@ Provide a comprehensive analysis with specific feedback and suggestions for impr
                     </p>
                   </div>
                   <div className="text-2xl">🚀</div>
-                </div>
+                </button>
                 
-                <div 
-                  className="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-accent transition-colors"
+                <button
+                  type="button"
+                  className="w-full text-left flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-accent transition-colors"
                   onClick={() => selectMode('advanced')}
                 >
                   <div className="flex-1">
@@ -899,7 +902,7 @@ Provide a comprehensive analysis with specific feedback and suggestions for impr
                     </p>
                   </div>
                   <div className="text-2xl">⚡</div>
-                </div>
+                </button>
               </div>
             </div>
             <div className="text-xs text-muted-foreground text-center">
